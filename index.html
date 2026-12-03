@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Bình Nguyễn Media — Trả ảnh gốc tức thì qua QR</title>
+  <meta name="description" content="Bình Nguyễn Media (Huế) — Dịch vụ chụp ảnh Tiệc Cưới, Sự Kiện, Du Lịch và trả ảnh gốc tức thì qua mã QR.">
+  <meta property="og:title" content="Bình Nguyễn Media — Nhận ảnh gốc qua mã QR">
+  <meta property="og:description" content="Chụp ảnh Tiệc Cưới · Sự Kiện · Du Lịch tại Huế. Quét mã QR hoặc nhập mã album để tải ảnh gốc chất lượng cao ngay sau khi chụp.">
+  <meta property="og:type" content="website">
+  <style>
+    @font-face {
+      font-family: 'Itim';
+      src: url('itim.ttf') format('truetype');
+      font-display: swap;
+    }
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #6b625b;
+      --accent: #b88746;
+      --accent-dark: #94682e;
+      --border: rgba(28, 25, 23, 0.1);
+      --shadow: 0 18px 45px rgba(28, 25, 23, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at top right, rgba(184, 135, 70, 0.14), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(184, 135, 70, 0.09), transparent 46%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: rgba(184, 135, 70, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 26px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .lookup {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .lookup input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 15px;
+      background: #fcfbfa;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .lookup input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 135, 70, 0.16);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s ease, background .2s ease;
+    }
+    .btn:hover { background: #332e2a; }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost {
+      width: 100%;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .btn-ghost:hover { background: rgba(28, 25, 23, 0.04); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 24px 0 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .feat {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: #faf8f5;
+    }
+    .feat strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .feat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .footer {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">Instant QR Photo Delivery</div>
+    <h1>Bình Nguyễn Media</h1>
+    <p class="subtitle">
+      Chụp ảnh Tiệc Cưới · Sự Kiện · Du Lịch tại Huế.<br>
+      Nhận ảnh gốc sắc nét ngay sau khi chụp, không cần chờ đợi.
+    </p>
+
+    <form class="lookup" id="lookupForm">
+      <input type="text" id="sessionCode" placeholder="Nhập mã album (vd: demo)" autocomplete="off" required>
+      <button type="submit" class="btn">Mở ảnh</button>
+    </form>
+    <p class="hint">Quét mã QR từ nhiếp ảnh gia hoặc nhập mã album ở trên.</p>
+
+    <a class="btn btn-ghost" href="demo/">Xem trang trả ảnh mẫu (Demo) →</a>
+
+    <div class="features">
+      <div class="feat">
+        <strong>Ảnh gốc 100%</strong>
+        <span>Không nén mờ</span>
+      </div>
+      <div class="feat">
+        <strong>Tải 1 chạm</strong>
+        <span>iOS &amp; Android</span>
+      </div>
+      <div class="feat">
+        <strong>Chia sẻ ngay</strong>
+        <span>Zalo · FB · TikTok</span>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <a class="pill" href="tel:0869924488">Hotline: 086.992.44.88</a>
+      <a class="pill" href="https://zalo.me/0869924488" target="_blank" rel="noopener">Zalo</a>
+      <a class="pill" href="mailto:vanbinh1810@gmail.com">Email</a>
+    </div>
+
+    <div class="footer">
+      <strong>Bình Nguyễn Photographer</strong> · Huế, Việt Nam
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('lookupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const raw = document.getElementById('sessionCode').value.trim();
+      if (!raw) return;
+      const slug = raw.replace(/^\/+|\/+$/g, '');
+      if (slug.toLowerCase() === 'demo') {
+        window.location.href = 'demo/';
+      } else {
+        window.location.href = 's/' + encodeURIComponent(slug) + '/';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+inbox/
+qr_codes/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+{
+  "brand_name": "Bình Nguyễn Media",
+  "brand_sub": "Bình Nguyễn Photographer · Huế",
+  "tagline": "Chụp ảnh Tiệc Cưới · Sự Kiện · Du Lịch — Trả ảnh gốc tức thì qua mã QR",
+  "location": "Huế, Việt Nam",
+  "base_url": "https://vanbinh1810.github.io/binh-nguyen-media-qr",
+  "theme": "editorial",
+  "contact": {
+    "phone": "086.992.44.88",
+    "zalo_url": "https://zalo.me/0869924488",
+    "facebook_url": "",
+    "instagram_url": "",
+    "email": "vanbinh1810@gmail.com"
+  },
+  "image_processing": {
+    "create_web_thumbs": true,
+    "thumb_max_width": 1200,
+    "thumb_quality": 84
+  },
+  "git": {
+    "auto_push": true,
+    "remote": "origin",
+    "branch": "main"
+  },
+  "qr": {
+    "auto_open_on_windows": true,
+    "output_dir": "qr_codes"
+  }
+}
